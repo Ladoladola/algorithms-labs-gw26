@@ -117,14 +117,15 @@ using its two endpoint labels.
 
 | Vertex removed | Edge added | `key[D]` | `key[E]` |
 |---|---|---|---|
-| `B` | TODO | TODO | TODO |
-| `C` | TODO | TODO | TODO |
-| `D` | TODO | TODO | TODO |
+| `B` | `A-B` | 4 | inf |
+| `C` | `B-C` | 4 | 6 |
+| `D` | `B-D` | 4 | 6 |
 
 1. Which vertex becomes `C`'s parent, and what causes the change? 
-
+  B becomes C's parent because BC edge weight is lighter than C's key
 
 2. After removing `E`, what are the tree's four edges and total weight? 
+   A-B 2, B-C 1, B-D 4, C-E 6
 
 
 

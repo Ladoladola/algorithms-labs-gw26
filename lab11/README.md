@@ -101,9 +101,9 @@ skipping the item, the value for taking it, and the resulting cell value.
 
 | Cell | Skip | Take | Result |
 |---|---|---|---|
-| `dp[2][5]` | TODO | TODO | TODO |
-| `dp[2][10]` | TODO | TODO | TODO |
-| `dp[3][10]` | TODO | TODO | TODO |
+| `dp[2][5]` | 0 | 20 + dp[1][0] = 20 | 20 |
+| `dp[2][10]` | 30 | 20 + dp[1][5] = 20 | 30 |
+| `dp[3][10]` | 30 | 20 + dp[2][5] = 40 | 40 |
 
 Which items produce the final answer? Give their total weight and value.
 
@@ -143,18 +143,19 @@ Keep all inputs unchanged.
 1.  Derive the time and space bounds for building the table in terms of `n`
     and `W`. Give the traceback time separately.
 
-    **TODO**
+    (n+1)(w+1) each O(1), theta(nW) time and space
+    trace back moves row by row so theta(n)
 
 2.  A positive capacity stored in `b` binary bits can be as large as
     `2^b - 1`. Why is the table algorithm called *pseudo-polynomial*? What
     happens to its number of columns as `b` grows?
 
-    **TODO**
+    Bound by value of w value though input size of w is b number of bits, since w can be as large as 2^b - 1 table can have about 2^b number of columns
 
 3.  Memoization would instead start at `dp[n][W]` and save only the cells
     that the recursion reaches. Give one advantage of each approach.
 
-    **TODO**
+    No recursion overhead and no depth limit for tabulation and full table ready for traceback. Memoization computres only celles recursion reaches which can be fewer than all when weights are large for example.
 
 ---
 

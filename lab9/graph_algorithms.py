@@ -20,7 +20,25 @@ def topological_sort(graph):
     order = []
 
     # TODO 1.2: count incoming edges, process ready vertices, and check for a cycle
-    raise NotImplementedError("Complete topological_sort")
+    for u in range(n):
+        for v in graph[u]:
+            indegree[v] = indegree[v] + 1
+
+    for v in range(n):
+        if indegree[v] == 0:
+            queue.append(v)
+
+    while queue:
+        u = queue.popleft()
+        order.append(u)
+        for v in graph[u]:
+            indegree[v] = indegree[v] - 1
+            if indegree[v] == 0:
+                queue.append(v)
+
+    if len(order) != n:
+        return None
+
 
     return order
 
@@ -35,7 +53,9 @@ class DisjointSet:
     def find(self, x):
         """Return x's root and compress the path to it."""
         # TODO 2.1A: update each parent on the search path to the root
-        raise NotImplementedError("Complete find")
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+        return self.parent[x]
 
     def union(self, x, y):
         """Merge different components and return True, or return False if joined.
@@ -43,7 +63,19 @@ class DisjointSet:
         On equal ranks, attach root_y under root_x and increment rank[root_x].
         """
         # TODO 2.1B: find the roots and merge by rank
-        raise NotImplementedError("Complete union")
+        x_root = self.find(self.parent[x])
+        y_root = self.find(self.parent[y])
+        if x_root == y_root:
+            return False
+        if self.rank[x_root] < self.rank[y_root]:
+            self.parent[x_root] = y_root
+        elif self.rank[x_root] > self.rank[y_root]:
+            self.parent[y_root] = x_root
+        else:
+            self.parent[y_root] = x_root
+            self.rank[x_root] = self.rank[x_root] + 1
+
+        return True
 
 
 def kruskal(n, edges):
@@ -59,7 +91,12 @@ def kruskal(n, edges):
     total = 0
 
     # TODO 2.1C: use union to accept edges and stop once a spanning tree is complete
-    raise NotImplementedError("Complete kruskal")
+    for (u, v, rank) in sorted_edges:
+        if sets.union(u, v):
+            chosen.append((u, v, rank))
+            total = total + rank
+            if len(chosen) == n - 1:
+                break
 
     return chosen, total
 
